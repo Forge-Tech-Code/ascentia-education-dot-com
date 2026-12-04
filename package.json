@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite-react-ssg build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "marketing": "node marketing/render.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
