@@ -122,6 +122,12 @@ pulled from the dictionaries, so it stays the client's own; posts are chosen by 
 It needs `google-chrome` for the headless screenshots. `marketing/` is outside `public/`, so none of it is
 published on the site. Re-run it after changing any text a post uses.
 
+`marketing/a1-courses/` is a one-off announcement of two A1 courses for adults (starting 14 January: 3
+months, €300, €50 registration). **Advertise in the language the audience already speaks, for the language
+they will learn:** Croatian classes in English, English classes in Croatian. Never a Croatian ad for
+Croatian classes, or an English ad for English ones. The text came from the user on 2026-12-04 and lives in
+`course` in `render.mjs`, not in the dictionaries, because it is not on the site. **Its Croatian is our draft.**
+
 ## Deployment
 
 Push to `main` → `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages. The repo lives
