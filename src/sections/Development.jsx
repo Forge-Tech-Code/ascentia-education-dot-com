@@ -16,13 +16,19 @@ export default function Development() {
         <p className="lede mt-3">{intro}</p>
 
         <Reveal className="mt-10">
-          <div className="grid sm:grid-cols-2 gap-5">
+          {/* Native <details>: her full text stays in the prerendered page, and it
+              opens without JavaScript. Closed, the eight areas take a few rows. */}
+          <div className="grid sm:grid-cols-2 gap-4 items-start">
             {areas.map((area, i) => (
-              <div key={area.title} className="card">
-                <span aria-hidden="true" className={`block h-2 w-14 rounded-full ${ACCENTS[i % ACCENTS.length]}`} />
-                <h3 className="mt-4 font-display font-semibold text-xl sm:text-2xl text-teal-deep leading-tight">{area.title}</h3>
-                <p className="mt-2 font-sans text-base text-ink">{area.body}</p>
-              </div>
+              <details key={area.title} className="group card !py-5">
+                <summary className="flex items-center gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className={`self-stretch w-2 shrink-0 rounded-full ${ACCENTS[i % ACCENTS.length]}`} />
+                  {/* Room for two lines, so every closed card is the same height. */}
+                  <h3 className="flex-1 flex items-center min-h-[2.5em] font-display font-semibold text-xl sm:text-2xl text-teal-deep leading-tight">{area.title}</h3>
+                  <span aria-hidden="true" className="shrink-0 grid place-items-center h-8 w-8 rounded-full bg-peach font-display font-semibold text-xl text-teal-deep transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 pl-6 font-sans text-base text-ink">{area.body}</p>
+              </details>
             ))}
           </div>
         </Reveal>

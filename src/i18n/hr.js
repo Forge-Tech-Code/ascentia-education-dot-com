@@ -17,6 +17,7 @@ export default {
   },
   nav: {
     about: 'O meni',
+    adults: 'Za odrasle',
     programmes: 'Programi',
     method: 'Kako radimo',
     contact: 'Kontakt',
@@ -139,15 +140,29 @@ export default {
       body: 'Učenje kroz igru, kreativnost i istraživanje.',
     },
     // Drafted from the client's English feedback (2026-11-08) — she must review it.
+    // This word in a service's body links to the adult courses section.
+    adultsLink: 'odrasle',
     services: [
-      { title: 'Hrvatski jezik', body: 'Za one kojima hrvatski nije materinski — odrasle i djecu' },
+      { title: 'Hrvatski jezik', body: 'Za djecu i odrasle' },
       { title: 'Engleski jezik', body: 'Za djecu i odrasle' },
       { title: 'Instrukcije', body: 'Za učenike od 1. do 8. razreda' },
       {
         title: 'Individualni rad',
-        body: 'Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz misaone igre',
+        body: 'Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz logičke igre',
       },
     ],
+  },
+  // Adult courses, their own section (2026-12-06).
+  adults: {
+    heading: 'Tečajevi za odrasle',
+    // Our draft of the English entry (2026-12-04) — she must review it.
+    course: {
+      badge: 'Novi tečaj A1',
+      title: 'Hrvatski jezik za odrasle',
+      facts: [['Trajanje', '3 mjeseca'], ['Cijena', '300 €'], ['Upisnina', '50 €']],
+      note: 'Mala grupa, ograničen broj mjesta!',
+      enquire: 'Prijave i upiti',
+    },
   },
   learning: {
     heading: 'Što djeca uče',

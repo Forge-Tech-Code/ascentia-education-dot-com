@@ -30,6 +30,10 @@ export default function Hero() {
 
           <p className="lede mt-6 max-w-md">{t.hero.lead}</p>
 
+          <a href="#adults" className="mt-6 inline-block rounded-full bg-sun px-4 py-2 font-sans text-sm font-semibold text-ink hover:bg-cream transition-colors">
+            {t.adults.course.title} · {t.adults.course.badge}{"\u00a0"}→
+          </a>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary">{t.hero.cta}</a>
             <a href="#programmes" className="btn-ghost">{t.hero.secondary}</a>

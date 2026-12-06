@@ -5,9 +5,22 @@ import Reveal from '../components/Reveal'
 // Decorative fills for the service cards, in turn.
 const ACCENTS = ['text-mauve', 'text-sun', 'text-teal']
 
+// "…for kids and adults": the word for adults links to the adult courses section.
+function linkAdults(body, word) {
+  const i = body.indexOf(word)
+  if (i < 0) return body
+  return (
+    <>
+      {body.slice(0, i)}
+      <a href="#adults" className="font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4 hover:decoration-teal-deep">{word}</a>
+      {body.slice(i + word.length)}
+    </>
+  )
+}
+
 export default function Programmes() {
   const { t } = useLang()
-  const { early, services } = t.programmes
+  const { early, services, adultsLink } = t.programmes
 
   return (
     <section id="programmes" className="bg-sage py-16 sm:py-24">
@@ -42,7 +55,7 @@ export default function Programmes() {
                 />
                 <div>
                   <h3 className="font-display font-semibold text-2xl text-teal-deep">{service.title}</h3>
-                  <p className="mt-1.5 font-sans text-base text-ink">{service.body}</p>
+                  <p className="mt-1.5 font-sans text-base text-ink">{linkAdults(service.body, adultsLink)}</p>
                 </div>
               </div>
             ))}

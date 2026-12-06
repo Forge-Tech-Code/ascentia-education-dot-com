@@ -123,10 +123,10 @@ Pridružite nam se – rastimo, učimo i igrajmo se zajedno!
 
 Programi
 
-• Hrvatski jezik — Za one kojima hrvatski nije materinski — odrasle i djecu
+• Hrvatski jezik — Za djecu i odrasle
 • Engleski jezik — Za djecu i odrasle
 • Instrukcije — Za učenike od 1. do 8. razreda
-• Individualni rad — Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz misaone igre
+• Individualni rad — Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz logičke igre
 
 Telefon: +385 98 182 1274
 E-pošta: edu.ascentia@gmail.com
@@ -142,10 +142,10 @@ Join us — let’s grow, learn, and play together!
 
 Programmes
 
-• Croatian lessons — For non-Croatian speakers — adults and children
+• Croatian lessons — For kids and adults
 • English lessons — For kids and adults
 • Tutoring — For pupils from 1st to 8th grade
-• One-on-one support — Individual work with children who find learning difficult, including mind games
+• One-on-one support — Individual work with children who find learning difficult, using logic games
 
 Phone: +385 98 182 1274
 Email: edu.ascentia@gmail.com
@@ -741,10 +741,10 @@ https://ascentia-education.com/
 ```text
 Pridružite nam se – rastimo, učimo i igrajmo se zajedno!
 
-• Hrvatski jezik — Za one kojima hrvatski nije materinski — odrasle i djecu
+• Hrvatski jezik — Za djecu i odrasle
 • Engleski jezik — Za djecu i odrasle
 • Instrukcije — Za učenike od 1. do 8. razreda
-• Individualni rad — Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz misaone igre
+• Individualni rad — Rad jedan na jedan s djecom koja imaju poteškoća u učenju, uz logičke igre
 
 Telefon: +385 98 182 1274
 E-pošta: edu.ascentia@gmail.com
@@ -758,10 +758,10 @@ https://ascentia-education.com/
 ```text
 Join us — let’s grow, learn, and play together!
 
-• Croatian lessons — For non-Croatian speakers — adults and children
+• Croatian lessons — For kids and adults
 • English lessons — For kids and adults
 • Tutoring — For pupils from 1st to 8th grade
-• One-on-one support — Individual work with children who find learning difficult, including mind games
+• One-on-one support — Individual work with children who find learning difficult, using logic games
 
 Phone: +385 98 182 1274
 Email: edu.ascentia@gmail.com

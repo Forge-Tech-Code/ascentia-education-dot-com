@@ -38,14 +38,14 @@ index.html              <head>: only what is identical in both languages (charse
 src/
   main.jsx              vite-react-ssg entry + runtime basename detection
   routes.jsx            one route per language
-  App.jsx               the page: Hero, About, Centre, Programmes, Development, Learning, Method, Contact, Footer
+  App.jsx               the page: Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact, Footer
   siteInfo.js           language-independent facts: name, phone, email, address, canonical origin
   i18n/locales.js       locale table and the relative-path maths
   i18n/hr.js  en.js     every user-visible string
   i18n/index.jsx        <LangProvider>, useLang(), the same-shape assertion
   images.js             asset() / responsivePhoto() — use the bound copies off useLang()
   components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo, BulletList
-  sections/             Hero, About, Centre, Programmes, Development, Learning, Method, Contact
+  sections/             Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact
 public/                 fonts, images, icons, og.jpg, robots, sitemap, 404
 ```
 
@@ -122,11 +122,15 @@ pulled from the dictionaries, so it stays the client's own; posts are chosen by 
 It needs `google-chrome` for the headless screenshots. `marketing/` is outside `public/`, so none of it is
 published on the site. Re-run it after changing any text a post uses.
 
-`marketing/a1-courses/` is a one-off announcement of two A1 courses for adults (starting 14 January: 3
-months, €300, €50 registration). **Advertise in the language the audience already speaks, for the language
+`marketing/a1-courses/` is a one-off announcement of two A1 courses for adults (3 months, €300, €50
+registration). **Neither ad gives a start date**: the 14 January date is not certain (user, 2026-12-06). **Advertise in the language the audience already speaks, for the language
 they will learn:** Croatian classes in English, English classes in Croatian. Never a Croatian ad for
-Croatian classes, or an English ad for English ones. The text came from the user on 2026-12-04 and lives in
-`course` in `render.mjs`, not in the dictionaries, because it is not on the site. **Its Croatian is our draft.**
+Croatian classes, or an English ad for English ones. The text came from the user on 2026-12-04. The English
+ad (Croatian classes) is `adults.course` in `en.js`, the same card the site shows in its Adults section. The
+Croatian ad (English classes) lives in `course.hr` in `render.mjs`, because that course is not on the site:
+it does not exist yet (client, 2026-12-06). **Its Croatian is our draft.**
+There are four designs (`courseDesigns`: cards, photo, sunny, words), each rendered for both courses and both
+channels into `marketing/a1-courses/<n-design>/`.
 
 ## Deployment
 
@@ -183,8 +187,9 @@ sitemap.
 - The name, the slogan "Small steps also reach big goals", "Learning through play, creativity, and
   exploration", "Join us – let's grow, learn, and play together!", "Enrolling now!", "Ages 4–6".
 - The four `programmes.services` (Croatian lessons, English lessons, tutoring 1st–8th grade, one-on-one
-  support with mind games) — from her feedback of 2026-11-08, lightly edited English. They replaced the
-  "Learn Croatian and English!" poster block. **Their Croatian is drafted here; she must review it.**
+  support with logic games) — from her feedback of 2026-11-08, lightly edited English. They replaced the
+  "Learn Croatian and English!" poster block. On 2026-12-06 the user changed Croatian lessons to "for kids
+  and adults" and "mind games" to "logic games". **Their Croatian is drafted here; she must review it.**
 - `learning.items` (Emotional literacy; Empathy and belonging) — **in both languages**.
 - The hero photo, the palette and the wordmark.
 - `about`, `centre`, `development` and `method` (About me, About the centre, what we develop, how we work,

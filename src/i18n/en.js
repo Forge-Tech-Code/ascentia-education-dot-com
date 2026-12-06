@@ -15,6 +15,7 @@ export default {
   },
   nav: {
     about: 'About',
+    adults: 'For adults',
     programmes: 'Programmes',
     method: 'How we work',
     contact: 'Contact',
@@ -135,15 +136,29 @@ export default {
       body: 'Learning through play, creativity, and exploration.',
     },
     // From the client's feedback, 2026-11-08.
+    // This word in a service's body links to the adult courses section.
+    adultsLink: 'adults',
     services: [
-      { title: 'Croatian lessons', body: 'For non-Croatian speakers — adults and children' },
+      { title: 'Croatian lessons', body: 'For kids and adults' },
       { title: 'English lessons', body: 'For kids and adults' },
       { title: 'Tutoring', body: 'For pupils from 1st to 8th grade' },
       {
         title: 'One-on-one support',
-        body: 'Individual work with children who find learning difficult, including mind games',
+        body: 'Individual work with children who find learning difficult, using logic games',
       },
     ],
+  },
+  // Adult courses, their own section (2026-12-06).
+  adults: {
+    heading: 'Courses for adults',
+    // The A1 course, as the user gave it on 2026-12-04. Also the English-language ad.
+    course: {
+      badge: 'New A1 course',
+      title: 'Croatian classes for adults',
+      facts: [['Duration', '3 months'], ['Price', '€300'], ['Registration fee', '€50']],
+      note: 'Small group, limited spaces!',
+      enquire: 'Register or enquire',
+    },
   },
   learning: {
     heading: 'What children learn',

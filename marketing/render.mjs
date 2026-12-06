@@ -102,8 +102,33 @@ const layouts = {
   course: (p) => `
     <div class="center">
       <h1 class="closing">${esc(p.title)}</h1>
-      <p class="badge" style="margin-top:34px">${esc(p.start)}</p>
+      ${p.start ? `<p class="badge" style="margin-top:34px">${esc(p.start)}</p>` : ''}
       <div class="facts">${p.facts.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
+      <p class="note">${esc(p.note)}</p>
+      <p class="enquire">${esc(p.enquire)} <b>${esc(site.email)}</b></p>
+    </div>`,
+
+  coursePhoto: (p) => `
+    <div class="photo" style="height:${p.square ? 400 : 560}px"><img src="${img.puzzle}" style="object-position:center 60%"></div>
+    ${p.start ? `<p class="badge" style="align-self:flex-start;font-size:30px">${esc(p.start)}</p>` : ''}
+    <h1 class="title">${esc(p.title)}</h1>
+    <p class="lead">${p.facts.map(([k, v]) => `<span style="white-space:nowrap">${esc(k)}: <b style="color:${C.tealDeep}">${esc(v)}</b></span>`).join(' · ')}</p>
+    <p class="enquire" style="margin:0">${esc(p.note)} ${esc(p.enquire)} <b>${esc(site.email)}</b></p>`,
+
+  courseSunny: (p) => `
+    <div class="center" style="align-items:flex-start;text-align:left">
+      <p class="mega">${esc(p.level)}</p>
+      <h1 class="closing" style="max-width:none">${esc(p.title)}</h1>
+      ${p.start ? `<p class="kicker" style="margin-top:22px;font-size:28px">${esc(p.start)}</p>` : ''}
+      <div class="card" style="margin-top:36px;width:100%;padding:36px 48px">${bullets(p.facts.map(([k, v]) => `${k}: ${v}`), p.square ? 34 : 40)}</div>
+      <p class="enquire">${esc(p.enquire)} <b>${esc(site.email)}</b></p>
+    </div>`,
+
+  courseWords: (p) => `
+    <div class="center" style="align-items:flex-start;text-align:left">
+      ${p.start ? `<p class="badge" style="font-size:30px">${esc(p.start)}</p>` : `<p class="badge" style="font-size:30px">${esc(p.level)}</p>`}
+      <p class="slogan" style="margin-top:30px">${p.title.split(' ').map((w, i) => `<span style="color:${sloganColours[i % 6]}">${esc(w)}</span>`).join(' ')}</p>
+      <div class="chips" style="margin-top:40px">${p.facts.map(([k, v]) => `<span style="background:${C.cream}">${esc(k)}: <b>${esc(v)}</b></span>`).join('')}</div>
       <p class="note">${esc(p.note)}</p>
       <p class="enquire">${esc(p.enquire)} <b>${esc(site.email)}</b></p>
     </div>`,
@@ -155,23 +180,26 @@ const posts = {
   ],
 }
 
-// The A1 course announcements, as the user gave them on 2026-12-04. Each ad
-// is in the language its audience already speaks, for the language they are
-// learning: Croatian classes are advertised in English, English classes in
-// Croatian. The English is the user's; the Croatian is our draft.
+// The A1 course announcements. Each ad is in the language its audience
+// already speaks, for the language they are learning: Croatian classes are
+// advertised in English, English classes in Croatian. The English ad is the
+// site's own course card (en.js adults.course). The English course for adults has no date
+// yet (client, 2026-12-06), so its ad carries none; its Croatian is our draft.
 const course = {
-  en: {
-    title: 'Croatian classes for adults', start: 'New A1 course starting January 14th',
-    facts: [['Duration', '3 months'], ['Price', '€300'], ['Registration fee', '€50']],
-    note: 'Small group, limited spaces!', enquire: 'Register or enquire at',
-  },
+  en: { ...en.adults.course, level: 'A1', start: en.adults.course.badge, enquire: `${en.adults.course.enquire}:` },
   hr: {
-    title: 'Engleski jezik za odrasle', start: 'Novi tečaj A1 počinje 14. siječnja',
+    level: 'A1', title: 'Engleski jezik za odrasle',
     facts: [['Trajanje', '3 mjeseca'], ['Cijena', '300 €'], ['Upisnina', '50 €']],
     note: 'Mala grupa, ograničen broj mjesta!', enquire: 'Prijave i upiti:',
   },
 }
-const coursePost = { layout: 'course', pick: (t, lang) => course[lang] }
+// Four designs (client, 2026-12-06), each in both courses and both channels.
+const courseDesigns = [
+  { dir: '1-cards', layout: 'course', bg: { instagram: 'peach', facebook: 'sage' } },
+  { dir: '2-photo', layout: 'coursePhoto', bg: { instagram: 'sage', facebook: 'peach' } },
+  { dir: '3-sunny', layout: 'courseSunny', bg: { instagram: 'sun', facebook: 'sun' } },
+  { dir: '4-words', layout: 'courseWords', bg: { instagram: 'peach', facebook: 'sage' } },
+]
 
 const sizes = { instagram: [1080, 1350], facebook: [1080, 1080] }
 
@@ -215,6 +243,7 @@ blockquote{font-family:Fredoka;font-weight:500;line-height:1.3;color:${C.tealDee
 .facts span{font-size:26px;color:#3F5058}
 .note{margin-top:${w === h ? 34 : 50}px;background:${C.mauveDeep};color:${C.cream};border-radius:99px;padding:16px 40px;font-weight:600;font-size:34px;transform:rotate(-2deg)}
 .enquire{margin-top:${w === h ? 30 : 44}px;font-size:32px;line-height:1.4}.enquire b{color:${C.tealDeep}}
+.mega{font-family:Fredoka;font-weight:700;font-size:${w === h ? 220 : 280}px;line-height:.9;color:${C.tealDeep}}
 .contact{margin-top:56px;background:${C.cream};border-radius:44px;padding:40px 64px;font-weight:600;font-size:34px;line-height:1.7;color:${C.tealDeep}}
 `
 
@@ -273,26 +302,28 @@ for (const [channel, list] of Object.entries(posts)) {
 }
 writeFileSync(join(here, 'captions.md'), md)
 
-// The A1 course set: one post per channel and language, in its own folder.
+// The A1 course set: every design, in both channels and languages, one folder per design.
 const a1 = join(here, 'a1-courses')
 const a1Name = { en: 'croatian-for-adults', hr: 'english-for-adults' }
-mkdirSync(a1, { recursive: true })
-let a1md = `# A1 courses for adults — captions\n\nGenerated by \`npm run marketing\`. Croatian classes are advertised in English, English classes in Croatian. The Croatian is a draft: check it before posting.\n`
-for (const channel of Object.keys(sizes)) {
-  const [w, h] = sizes[channel]
-  for (const lang of ['en', 'hr']) {
-    const html = join(build, `a1-${channel}-${lang}.html`)
-    const png = join(a1, `${a1Name[lang]}-${channel}.png`)
-    writeFileSync(html, page(channel, { ...coursePost, bg: channel === 'instagram' ? 'peach' : 'sage' }, lang))
-    execFileSync('google-chrome', [
-      '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-      `--window-size=${w},${h}`, '--virtual-time-budget=4000', `--screenshot=${png}`, `file://${html}`,
-    ], { stdio: 'ignore' })
+let a1md = `# A1 courses for adults — captions\n\nGenerated by \`npm run marketing\`. Croatian classes are advertised in English, English classes in Croatian. The Croatian is a draft: check it before posting. The caption is the same for all four designs.\n`
+for (const d of courseDesigns) {
+  mkdirSync(join(a1, d.dir), { recursive: true })
+  for (const channel of Object.keys(sizes)) {
+    const [w, h] = sizes[channel]
+    for (const lang of ['en', 'hr']) {
+      const html = join(build, `a1-${d.dir}-${channel}-${lang}.html`)
+      const png = join(a1, d.dir, `${a1Name[lang]}-${channel}.png`)
+      writeFileSync(html, page(channel, { layout: d.layout, bg: d.bg[channel], pick: (t, l) => course[l] }, lang))
+      execFileSync('google-chrome', [
+        '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+        `--window-size=${w},${h}`, '--virtual-time-budget=4000', `--screenshot=${png}`, `file://${html}`,
+      ], { stdio: 'ignore' })
+    }
   }
 }
 for (const lang of ['en', 'hr']) {
   const c = course[lang]
-  a1md += `\n## ${c.title} (${lang.toUpperCase()}) — \`${a1Name[lang]}-instagram.png\`, \`${a1Name[lang]}-facebook.png\`\n\n\`\`\`text\n${c.title}\n${c.start}\n\n${c.facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${c.enquire} ${site.email}\n${c.note}\n\n${site.url}\n\n${hashtags}\n\`\`\`\n`
+  a1md += `\n## ${c.title} (${lang.toUpperCase()}) — \`*/${a1Name[lang]}-instagram.png\`, \`*/${a1Name[lang]}-facebook.png\`\n\n\`\`\`text\n${[c.title, c.start].filter(Boolean).join('\n')}\n\n${c.facts.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${c.enquire} ${site.email}\n${c.note}\n\n${site.url}\n\n${hashtags}\n\`\`\`\n`
 }
 writeFileSync(join(a1, 'captions.md'), a1md)
 console.log('a1-courses')
