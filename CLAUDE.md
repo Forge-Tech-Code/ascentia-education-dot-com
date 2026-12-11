@@ -185,7 +185,7 @@ sitemap.
 **From the client's posters, verbatim:**
 
 - The name, the slogan "Small steps also reach big goals", "Learning through play, creativity, and
-  exploration", "Join us – let's grow, learn, and play together!", "Enrolling now!", "Ages 4–6".
+  exploration", "Join us – let's grow, learn, and play together!", "Enrolling now!", "Ages 4–6" (now 3.5–6, client 2026-12-11).
 - The four `programmes.services` (Croatian lessons, English lessons, tutoring 1st–8th grade, one-on-one
   support with logic games) — from her feedback of 2026-11-08, lightly edited English. They replaced the
   "Learn Croatian and English!" poster block. On 2026-12-06 the user changed Croatian lessons to "for kids

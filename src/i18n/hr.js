@@ -8,8 +8,8 @@ export default {
   meta: {
     title: 'Ascentia Education — Supetar, Brač',
     description:
-      'Ascentia Education u Supetru na Braču: učenje kroz igru, kreativnost i istraživanje za djecu od 4 do 6 godina te hrvatski i engleski za djecu i odrasle.',
-    ogDescription: 'I mali koraci vode do velikih ciljeva. Učenje kroz igru za djecu od 4 do 6 godina te hrvatski i engleski za djecu i odrasle, u Supetru na Braču.',
+      'Ascentia Education u Supetru na Braču: učenje kroz igru, kreativnost i istraživanje za djecu od 3,5 do 6 godina te hrvatski i engleski za djecu i odrasle.',
+    ogDescription: 'I mali koraci vode do velikih ciljeva. Učenje kroz igru za djecu od 3,5 do 6 godina te hrvatski i engleski za djecu i odrasle, u Supetru na Braču.',
   },
   site: {
     tagline: 'I mali koraci vode do velikih ciljeva',
@@ -136,7 +136,7 @@ export default {
     sub: 'Pridružite nam se – rastimo, učimo i igrajmo se zajedno!',
     early: {
       badge: 'Upisi u tijeku!',
-      title: 'Od 4 do 6 godina',
+      title: 'Od 3,5 do 6 godina',
       body: 'Učenje kroz igru, kreativnost i istraživanje.',
     },
     // Drafted from the client's English feedback (2026-11-08) — she must review it.

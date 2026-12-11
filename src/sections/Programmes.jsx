@@ -28,7 +28,7 @@ export default function Programmes() {
         <h2 className="section-heading">{t.programmes.heading}</h2>
         <p className="lede mt-3 text-ink">{t.programmes.sub}</p>
 
-        {/* Ages 4–6 — the "Enrolling now!" poster */}
+        {/* Ages 3.5–6 — the "Enrolling now!" poster */}
         <Reveal className="mt-10">
           <div className="card relative overflow-hidden sm:flex sm:items-center sm:gap-10">
             <div className="relative shrink-0 w-40 h-28 mx-auto sm:mx-0 mb-6 sm:mb-0">

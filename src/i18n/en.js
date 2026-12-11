@@ -6,8 +6,8 @@ export default {
   meta: {
     title: 'Ascentia Education — Supetar, Brač',
     description:
-      'Ascentia Education in Supetar on the island of Brač: learning through play, creativity and exploration for ages 4–6, and Croatian and English for kids and adults.',
-    ogDescription: 'Small steps also reach big goals. Learning through play for ages 4–6, and Croatian and English for kids and adults, in Supetar on Brač.',
+      'Ascentia Education in Supetar on the island of Brač: learning through play, creativity and exploration for ages 3.5–6, and Croatian and English for kids and adults.',
+    ogDescription: 'Small steps also reach big goals. Learning through play for ages 3.5–6, and Croatian and English for kids and adults, in Supetar on Brač.',
   },
   site: {
     tagline: 'Small steps also reach big goals',
@@ -132,7 +132,7 @@ export default {
     sub: 'Join us — let’s grow, learn, and play together!',
     early: {
       badge: 'Enrolling now!',
-      title: 'Ages 4–6',
+      title: 'Ages 3.5–6',
       body: 'Learning through play, creativity, and exploration.',
     },
     // From the client's feedback, 2026-11-08.
