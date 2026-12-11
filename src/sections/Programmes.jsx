@@ -5,9 +5,22 @@ import Reveal from '../components/Reveal'
 // Decorative fills for the service cards, in turn.
 const ACCENTS = ['text-mauve', 'text-sun', 'text-teal']
 
+// "…for kids and adults": the word for adults links to the adult courses section.
+function linkAdults(body, word) {
+  const i = body.indexOf(word)
+  if (i < 0) return body
+  return (
+    <>
+      {body.slice(0, i)}
+      <a href="#adults" className="font-semibold text-teal-deep underline decoration-teal/40 underline-offset-4 hover:decoration-teal-deep">{word}</a>
+      {body.slice(i + word.length)}
+    </>
+  )
+}
+
 export default function Programmes() {
   const { t } = useLang()
-  const { early, services } = t.programmes
+  const { early, services, adultsLink } = t.programmes
 
   return (
     <section id="programmes" className="bg-sage py-16 sm:py-24">
@@ -15,7 +28,7 @@ export default function Programmes() {
         <h2 className="section-heading">{t.programmes.heading}</h2>
         <p className="lede mt-3 text-ink">{t.programmes.sub}</p>
 
-        {/* Ages 4–6 — the "Enrolling now!" poster */}
+        {/* Ages 3.5–6 — the "Enrolling now!" poster */}
         <Reveal className="mt-10">
           <div className="card relative overflow-hidden sm:flex sm:items-center sm:gap-10">
             <div className="relative shrink-0 w-40 h-28 mx-auto sm:mx-0 mb-6 sm:mb-0">
@@ -42,7 +55,7 @@ export default function Programmes() {
                 />
                 <div>
                   <h3 className="font-display font-semibold text-2xl text-teal-deep">{service.title}</h3>
-                  <p className="mt-1.5 font-sans text-base text-ink">{service.body}</p>
+                  <p className="mt-1.5 font-sans text-base text-ink">{linkAdults(service.body, adultsLink)}</p>
                 </div>
               </div>
             ))}

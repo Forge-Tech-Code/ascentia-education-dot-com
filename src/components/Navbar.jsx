@@ -23,8 +23,10 @@ export default function Navbar() {
           </a>
 
           <nav className="hidden md:flex items-center gap-7">
+            <a href="#about" className={linkClasses}>{t.nav.about}</a>
             <a href="#programmes" className={linkClasses}>{t.nav.programmes}</a>
-            <a href="#learning" className={linkClasses}>{t.nav.learning}</a>
+            <a href="#adults" className={linkClasses}>{t.nav.adults}</a>
+            <a href="#method" className={linkClasses}>{t.nav.method}</a>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

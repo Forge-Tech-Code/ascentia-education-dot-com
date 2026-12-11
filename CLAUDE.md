@@ -38,14 +38,14 @@ index.html              <head>: only what is identical in both languages (charse
 src/
   main.jsx              vite-react-ssg entry + runtime basename detection
   routes.jsx            one route per language
-  App.jsx               the page: Hero, Programmes, Learning, Contact, Footer
+  App.jsx               the page: Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact, Footer
   siteInfo.js           language-independent facts: name, phone, email, address, canonical origin
   i18n/locales.js       locale table and the relative-path maths
   i18n/hr.js  en.js     every user-visible string
   i18n/index.jsx        <LangProvider>, useLang(), the same-shape assertion
   images.js             asset() / responsivePhoto() — use the bound copies off useLang()
-  components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo
-  sections/             Hero, Programmes, Learning, Contact
+  components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo, BulletList
+  sections/             Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact
 public/                 fonts, images, icons, og.jpg, robots, sitemap, 404
 ```
 
@@ -114,6 +114,24 @@ HTML. `public/og.jpg` is a crop of the full logo poster. `public/favicon.svg` an
 hand-drawn path, and the PNG icons were rendered from that SVG. **Ask the client for the real logo files**
 and replace all of these.
 
+## Social posts (`marketing/`)
+
+`npm run marketing` renders 10 Instagram (1080×1350) and 10 Facebook (1080×1080) posts, each in `hr` and
+`en`, to `marketing/{instagram,facebook}/NN-{lang}.png`, and writes `marketing/captions.md`. All text is
+pulled from the dictionaries, so it stays the client's own; posts are chosen by key in `marketing/render.mjs`.
+It needs `google-chrome` for the headless screenshots. `marketing/` is outside `public/`, so none of it is
+published on the site. Re-run it after changing any text a post uses.
+
+`marketing/a1-courses/` is a one-off announcement of two A1 courses for adults (3 months, €300, €50
+registration). **Neither ad gives a start date**: the 14 January date is not certain (user, 2026-12-06). **Advertise in the language the audience already speaks, for the language
+they will learn:** Croatian classes in English, English classes in Croatian. Never a Croatian ad for
+Croatian classes, or an English ad for English ones. The text came from the user on 2026-12-04. The English
+ad (Croatian classes) is `adults.course` in `en.js`, the same card the site shows in its Adults section. The
+Croatian ad (English classes) lives in `course.hr` in `render.mjs`, because that course is not on the site:
+it does not exist yet (client, 2026-12-06). **Its Croatian is our draft.**
+There are four designs (`courseDesigns`: cards, photo, sunny, words), each rendered for both courses and both
+channels into `marketing/a1-courses/<n-design>/`.
+
 ## Deployment
 
 Push to `main` → `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages. The repo lives
@@ -167,13 +185,18 @@ sitemap.
 **From the client's posters, verbatim:**
 
 - The name, the slogan "Small steps also reach big goals", "Learning through play, creativity, and
-  exploration", "Join us – let's grow, learn, and play together!", "Enrolling now!", "Ages 4–6".
+  exploration", "Join us – let's grow, learn, and play together!", "Enrolling now!", "Ages 4–6" (now 3.5–6, client 2026-12-11).
 - The four `programmes.services` (Croatian lessons, English lessons, tutoring 1st–8th grade, one-on-one
-  support with mind games) — from her feedback of 2026-11-08, lightly edited English. They replaced the
-  "Learn Croatian and English!" poster block. **Their Croatian is drafted here; she must review it.**
-- `learning.items` (Emotional literacy; Empathy and belonging) — **in both languages**. This is the only
-  Croatian on the site that is her own.
+  support with logic games) — from her feedback of 2026-11-08, lightly edited English. They replaced the
+  "Learn Croatian and English!" poster block. On 2026-12-06 the user changed Croatian lessons to "for kids
+  and adults" and "mind games" to "logic games". **Their Croatian is drafted here; she must review it.**
+- `learning.items` (Emotional literacy; Empathy and belonging) — **in both languages**.
 - The hero photo, the palette and the wordmark.
+- `about`, `centre`, `development` and `method` (About me, About the centre, what we develop, how we work,
+  and the closing line) — from her document of 2026-12-04, **in both languages, verbatim**, and the portrait
+  that goes with "About me". Two edits of ours: the "What does your child gain?" list keeps only the five
+  items not already among the eight development areas, and each area's description starts with a capital.
+  `about.photoAlt` is ours. She gave no name for the About section, so none is shown.
 
 **From her posters but not yet confirmed for the website:**
 
@@ -183,18 +206,15 @@ sitemap.
 
 **Drafted here, not hers — she must review all of it:**
 
-- **Every Croatian string except `learning.items`**: the slogan (`I mali koraci vode do velikih ciljeva`),
+- **Every Croatian string except `learning.items`, `about`, `centre`, `development` and `method`**: the slogan (`I mali koraci vode do velikih ciljeva`),
   the hero lead, everything under `programmes`, `contact.heading`/`sub`, the meta description. These are
   translations of her English poster text.
 - UI chrome in both languages: nav labels, the section headings "Programmes" and "What children learn",
   button text, alt text, the meta descriptions.
 
-**Not on the site because nobody has supplied it:** prices, schedules, opening hours, staff names or bios,
-testimonials, social links, a contact form, a map.
+**Not on the site because nobody has supplied it:** prices, schedules, opening hours, staff names, other staff bios,
+testimonials, social links, a contact form, a map, the founder's name.
 
-`public/images/portrait-{400,700,1100}.webp` is a portrait the client sent. It is **not used on the page**
-— who it shows has not been confirmed, and an About section needs a name and a bio from her — but anything
-in `public/` is published, so it is reachable by URL once the site is deployed.
 
 ### Don't invent
 
