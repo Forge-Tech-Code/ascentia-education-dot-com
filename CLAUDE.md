@@ -30,7 +30,7 @@ error or a mismatch between the two dictionaries fails the build.
 
 ## Stack and layout
 
-React 18, Vite 5 (`base: './'`), `vite-react-ssg`, Tailwind 3, react-router-dom (as a build-time page list
+React 19, Vite 8 (`base: './'`), `vite-react-ssg`, Tailwind 3, react-router-dom (as a build-time page list
 only). No backend, no analytics, no form.
 
 ```
