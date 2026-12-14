@@ -15,6 +15,10 @@ export const site = {
   town: 'Supetar',
   country: 'HR',
 
+  // The file name NN 132/2026 prescribes for public/cjenik/cjenik.xml, given to
+  // the download; the URL itself must never change. See CLAUDE.md → Price list.
+  priceListName: '39724808627_CENTAR_MIRKA_KUSTICA_2_SUPETAR_01_USLUGE_1_20261214_1536.xml',
+
   instagram: '',
   facebook: '',
 

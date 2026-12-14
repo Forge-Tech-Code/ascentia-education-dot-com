@@ -191,6 +191,7 @@ export default {
     address: 'Address',
   },
   footer: {
+    priceList: 'Price list (XML, in Croatian)',
     backToTop: 'Back to top',
   },
 }

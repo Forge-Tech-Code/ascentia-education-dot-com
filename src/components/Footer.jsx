@@ -4,7 +4,7 @@ import Wordmark from './Wordmark'
 import LangSwitch from './LangSwitch'
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, asset } = useLang()
 
   return (
     <footer className="bg-peach">
@@ -16,6 +16,13 @@ export default function Footer() {
 
         <div className="flex flex-col items-center sm:items-end gap-4">
           <LangSwitch className="bg-cream" />
+          <a
+            href={asset('cjenik/cjenik.xml')}
+            download={site.priceListName}
+            className="font-sans text-[14px] text-ink-soft underline underline-offset-4 hover:text-teal-deep"
+          >
+            {t.footer.priceList}
+          </a>
           <a href="#home" className="font-sans text-[14px] text-ink-soft underline underline-offset-4 hover:text-teal-deep">
             {t.footer.backToTop}
           </a>

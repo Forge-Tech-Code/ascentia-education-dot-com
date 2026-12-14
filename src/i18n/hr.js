@@ -196,6 +196,7 @@ export default {
     address: 'Adresa',
   },
   footer: {
+    priceList: 'Cjenik usluga (XML)',
     backToTop: 'Natrag na vrh',
   },
 }
