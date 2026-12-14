@@ -155,7 +155,8 @@ export default {
     course: {
       badge: 'New A1 course',
       title: 'Croatian classes for adults',
-      facts: [['Duration', '3 months'], ['Price', '€300'], ['Registration fee', '€50']],
+      // Label, value and, for a price, its base price.
+      facts: [['Duration', '3 months'], ['Price', '€300', '€300'], ['Registration fee', '€50', '€50']],
       note: 'Small group, limited spaces!',
       enquire: 'Register or enquire',
     },
@@ -192,8 +193,37 @@ export default {
     follow: 'Follow us',
     find: 'Find us',
   },
+  // Our translation of the client's Croatian service names; she must review it.
+  priceList: {
+    heading: 'Price list',
+    service: 'Service',
+    base: 'Price on 10\u00a0Sep\u00a02026',
+    baseOn: 'Price on 10\u00a0Sep\u00a02026:',
+    now: 'Price now',
+    groups: {
+      children: 'For children',
+      adults: 'For adults',
+      support: 'Tutoring and advice',
+    },
+    services: {
+      early: 'Early years programme, ages 3.5–6 (per month)',
+      calmRoom: 'Play in the “calm room” (per hour)',
+      englishChildren: 'English for children (per month)',
+      croatianChildren: 'Croatian for children from abroad (per month)',
+      individual: 'One-on-one work with neurodivergent children (per hour)',
+      workshops: 'Children’s workshops (per week)',
+      englishAdults: 'English for adults (per month)',
+      croatianAdults: 'Croatian for adults (per month)',
+      a1Fee: 'Registration fee, Croatian for adults A1 (one-off)',
+      tutoring: 'Tutoring, various subjects (per hour)',
+      adviceInPerson: 'Advice session in person, 30 minutes (per session)',
+      advicePhone: 'Advice session by phone, 30 minutes (per session)',
+    },
+    note: 'The earlier price is shown because Croatian law requires it, even when nothing has changed.',
+    download: 'Download the price list (XML, in Croatian)',
+  },
   footer: {
-    priceList: 'Price list (XML, in Croatian)',
+    priceList: 'Price list',
     backToTop: 'Back to top',
   },
 }

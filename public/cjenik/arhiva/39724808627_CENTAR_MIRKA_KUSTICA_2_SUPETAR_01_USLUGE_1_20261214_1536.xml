@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cjenik>
+  <usluga>
+    <naziv>Odgojno-obrazovni program za djecu (3,5 – 6 god) (mjesečno)</naziv>
+    <maloprodajna_cijena valuta="EUR">350.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">350.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Igranje u "mirnoj sobi" (po satu)</naziv>
+    <maloprodajna_cijena valuta="EUR">20.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">20.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Engleski jezik za djecu (mjesečno)</naziv>
+    <maloprodajna_cijena valuta="EUR">60.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">60.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrvatski jezik za stranu djecu (mjesečno)</naziv>
+    <maloprodajna_cijena valuta="EUR">75.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">75.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Engleski jezik za odrasle (mjesečno)</naziv>
+    <maloprodajna_cijena valuta="EUR">75.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">75.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Hrvatski jezik za odrasle (mjesečno)</naziv>
+    <maloprodajna_cijena valuta="EUR">100.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">100.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Satovi repeticije (razni predmeti) (po satu)</naziv>
+    <maloprodajna_cijena valuta="EUR">20.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">20.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Individualni rad s neurodivergentnom djecom (po satu)</naziv>
+    <maloprodajna_cijena valuta="EUR">25.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">25.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Savjetovanje uživo (30 minuta) (po terminu)</naziv>
+    <maloprodajna_cijena valuta="EUR">15.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">15.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Savjetovanje preko telefona (30 minuta) (po terminu)</naziv>
+    <maloprodajna_cijena valuta="EUR">10.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">10.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Radionice za djecu (po tjednu)</naziv>
+    <maloprodajna_cijena valuta="EUR">200.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">200.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Upisnina – Hrvatski jezik za odrasle (A1) (jednokratno)</naziv>
+    <maloprodajna_cijena valuta="EUR">50.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">50.00</bazna_cijena>
+  </usluga>
+</cjenik>

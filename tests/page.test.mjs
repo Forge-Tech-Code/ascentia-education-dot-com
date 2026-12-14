@@ -6,6 +6,7 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { site, DIST, loadPage, pageUrl, textOf, cssFiles, serveDist } from './lib.mjs'
 import { site as siteInfo } from '../src/siteInfo.js'
+import { euro, priceList } from '../src/priceList.js'
 import en from '../src/i18n/en.js'
 import hr from '../src/i18n/hr.js'
 import { LANGS, localePath, localeTag } from '../src/i18n/locales.js'
@@ -50,34 +51,51 @@ describe('page: Ascentia price list', () => {
   const services = [...xml.matchAll(/<usluga>([\s\S]*?)<\/usluga>/g)].map((m) =>
     [...m[1].matchAll(/<(\w+)(?: valuta="EUR")?>([^<]*)<\/\1>/g)].map((f) => [f[1], f[2]]))
 
-  test('P07 every service has the prescribed fields, in the prescribed order', () => {
-    assert.ok(services.length > 0, 'the price list is empty')
-    for (const fields of services) {
-      const name = fields[0]?.[1]
-      assert.deepEqual(fields.map(([tag]) => tag), ['naziv', 'maloprodajna_cijena', 'poseban_oblik_prodaje', 'bazna_cijena'], name)
-      const [, [, price], [, special], [, base]] = fields
-      assert.ok(name.trim())
-      for (const amount of [price, base]) assert.match(amount, /^\d+\.\d{2}$/, name)
-      assert.match(special, /^(da|ne)$/, name)
-    }
+  const FIELDS = ['naziv', 'maloprodajna_cijena', 'poseban_oblik_prodaje', 'bazna_cijena']
+
+  test('P07 the XML has the prescribed fields, in order, and what priceList.js says', () => {
+    for (const fields of services) assert.deepEqual(fields.map(([tag]) => tag), FIELDS, fields[0]?.[1])
+    const byName = (a, b) => a[0].localeCompare(b[0])
+    assert.deepEqual(
+      services.map((fields) => fields.map(([, value]) => value)).sort(byName),
+      priceList.map((s) => [hr.priceList.services[s.id], s.price.toFixed(2), 'ne', s.base.toFixed(2)]).sort(byName),
+    )
   })
 
-  test('P08 every page links it at its fixed URL, under the prescribed file name', () => {
+  test('P08 the XML is also published under its prescribed name, which the download uses', () => {
     assert.match(siteInfo.priceListName, /^\d{8,11}_.+_USLUGE_\d+_\d{8}_\d{4}\.xml$/)
+    assert.equal(readFileSync(path.join(DIST, 'cjenik/arhiva', siteInfo.priceListName), 'utf8'), xml)
     for (const { path: p, document } of pages) {
-      const link = document.querySelector('footer a[href$="cjenik/cjenik.xml"]')
+      assert.ok(document.querySelector('footer a[href="#price-list"]'), `${p}: no footer link`)
+      const link = document.querySelector('#price-list a[href$="cjenik/cjenik.xml"]')
       assert.equal(link?.getAttribute('download'), siteInfo.priceListName, p)
     }
   })
 
-  test('P09 the course on the page costs what the list says: the monthly price for its length, plus the fee', () => {
-    const listed = (name) => Number(services.find((f) => f[0][1] === name)?.[1][1])
-    const monthly = listed('Hrvatski jezik za odrasle (mjesečno)')
-    const fee = listed('Upisnina – Hrvatski jezik za odrasle (A1) (jednokratno)')
+  test('P09 the course costs what the list says, the monthly price for its length plus the fee, and shows both base prices', () => {
+    const item = (id) => priceList.find((s) => s.id === id)
+    const number = (s) => Number(s.replace(/[^\d.]/g, ''))
     for (const dictionary of [en, hr]) {
-      const [months, price, upfront] = dictionary.adults.course.facts.map(([, v]) => Number(v.replace(/[^\d.]/g, '')))
-      assert.equal(price, months * monthly)
-      assert.equal(upfront, fee)
+      const [[, months], [, price, priceBase], [, fee, feeBase]] = dictionary.adults.course.facts
+      assert.equal(number(price), number(months) * item('croatianAdults').price)
+      assert.equal(number(priceBase), number(months) * item('croatianAdults').base)
+      assert.equal(number(fee), item('a1Fee').price)
+      assert.equal(number(feeBase), item('a1Fee').base)
+    }
+    const plain = (text) => text.replace(/\s+/g, ' ').trim()
+    for (const { path: p, lang, document } of pages) {
+      const { adults, priceList: words } = { en, hr }[lang]
+      const shown = [...document.querySelectorAll('#adults dd')].map((dd) => plain(textOf(dd)))
+      assert.deepEqual(shown, adults.course.facts.map(([, value, base]) => plain(base ? `${value}${words.baseOn} ${base}` : value)), p)
+    }
+  })
+
+  test('P10 every price is in the table with its base price', () => {
+    for (const { path: p, lang, document } of pages) {
+      const rows = [...document.querySelectorAll('#price-list tbody tr')]
+        .map((tr) => [...tr.querySelectorAll('td')].map((td) => textOf(td).replace('\u00a0', ' ')))
+        .filter((cells) => cells.length)
+      assert.deepEqual(rows, priceList.map((s) => [s.base, s.price].map((n) => euro(n, lang).replace('\u00a0', ' '))), p)
     }
   })
 })

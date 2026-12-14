@@ -22,10 +22,17 @@ export default function Adults() {
             </p>
             <h3 className="mt-3 font-display font-semibold text-3xl sm:text-4xl text-teal-deep">{course.title}</h3>
             <dl className="mt-5 mx-auto grid sm:grid-cols-3 gap-2 sm:gap-3 max-w-xs sm:max-w-lg">
-              {course.facts.map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between gap-3 sm:gap-0 sm:flex-col-reverse sm:justify-end rounded-2xl bg-peach px-4 sm:px-3 py-2.5 sm:py-3 sm:text-center">
-                  <dt className="font-sans text-sm text-ink">{label}</dt>
-                  <dd className="whitespace-nowrap font-display font-semibold text-2xl sm:text-3xl text-teal-deep">{value}</dd>
+              {course.facts.map(([label, value, base]) => (
+                <div key={label} className="flex items-center justify-between gap-3 sm:gap-0 sm:flex-col sm:justify-start rounded-2xl bg-peach px-4 sm:px-3 py-2.5 sm:py-3 sm:text-center">
+                  <dt className="text-left sm:text-center font-sans text-sm text-ink">{label}</dt>
+                  <dd className="text-right sm:text-center whitespace-nowrap font-display font-semibold text-2xl sm:text-3xl text-teal-deep">
+                    {value}
+                    {base && (
+                      <span className="block whitespace-normal font-sans font-normal text-[12px] leading-snug text-ink">
+                        {t.priceList.baseOn} <span className="whitespace-nowrap">{base}</span>
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

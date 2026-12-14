@@ -52,7 +52,7 @@ src/
   i18n/index.jsx        <LangProvider>, useLang(), the same-shape assertion
   images.js             asset() / responsivePhoto() — use the bound copies off useLang()
   components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo, BulletList, SocialLinks
-  sections/             Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact
+  sections/             Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact, PriceList
 public/                 fonts, images, icons, og.jpg, robots, sitemap, 404
 ```
 
@@ -139,22 +139,35 @@ it does not exist yet (client, 2026-12-06). **Its Croatian is our draft.**
 There are four designs (`courseDesigns`: cards, photo, sunny, words), each rendered for both courses and both
 channels into `marketing/a1-courses/<n-design>/`.
 
-## Price list (`public/cjenik/cjenik.xml`)
+## Price list
 
-Required of service providers with a website by the *Pravilnik o načinu objave cjenika proizvoda*
-(NN 132/2026, 1584), in force since 2026-11-17. Linked from the footer. The 11 services, names and prices are
-the client's (document received 2026-12-14). The €50 registration-fee row was added by the user and its wording
-is ours. Base prices (`bazna_cijena`) are the prices on 2026-09-10, confirmed by the user.
+Two duties since 2026-11-17, both from NN 132/2026, both fed by **`src/priceList.js`**:
 
-- **Fields, in this order:** name, retail price, whether it is a special-offer price, base price. The
-  regulation prescribes no XML schema and has no field for the billing unit, so that is in the name.
-- **The URL never changes.** The prescribed file name (OIB/MB, sales place, address and designation, USLUGE,
-  sequence number, `YYYYMMDD_HHMM`) is `site.priceListName` in `src/siteInfo.js`, set by the link's `download`.
-- **When a price changes** (live by 11:00 that day): copy the old file to
-  `public/cjenik/arhiva/<its priceListName>` and link it in the footer for 15 days; edit `cjenik.xml`; raise the
-  sequence number and timestamp in `priceListName`. Keep the base price. A new service's base price is its
-  launch price. The A1 price and registration fee are also in `adults.course` in both dictionaries; the A1 price
-  there is the monthly price times three. Tests P07–P09 check the fields, the file name and those two amounts.
+1. **An XML file for machines** (item 1584): `public/cjenik/cjenik.xml`. Name, retail price, special-offer yes/no,
+   base price, in that order. There is no field for the billing unit, so that is in the name. The address never changes.
+2. **The base price beside each price customers see** (item 1583): the table in `src/sections/PriceList.jsx`
+   (`#price-list`, linked from the footer) and the A1 course card in `Adults.jsx`. It is shown even when nothing has
+   changed. The regulation makes it optional in online advertising, but the Act (art. 7(8)) reads stricter, so we
+   show it.
+
+The 11 services, names and prices are the client's (document received 2026-12-14). The €50 registration-fee row was
+added by the user and its wording is ours, as are the group headings and all the English names. Base prices are the
+prices on 2026-09-10, confirmed by the user.
+
+**The prescribed file name** is `site.priceListName` in `src/siteInfo.js`: OIB, sales place, address, its designation,
+USLUGE, sequence number, `YYYYMMDD_HHMM`. The download uses it, and an identical copy of the file is kept under it in
+`public/cjenik/arhiva/`. **Unconfirmed:** the OIB is right only if the client is a company. A sole trader (obrt) must use
+the matični broj obrta.
+
+**To change a price** (live by 11:00 that day):
+1. Change `price` in `src/priceList.js`. Leave `base` alone. For adult Croatian or the A1 fee, also change
+   `adults.course.facts` in both dictionaries (the course costs the monthly price times three).
+2. Make the same change in `cjenik.xml`.
+3. Raise the sequence number and timestamp in `priceListName`, and copy `cjenik.xml` to `arhiva/` under that name.
+4. Link the replaced file from the price list section for 15 days. After that, delete the link and the file.
+
+A new service's base price is its launch price, with the launch date. Every entry has the same date today, so the code
+has no per-service date; `../word-and-rijec-dot-com` shows how (`baseDate`). Tests P07–P10 check all of this.
 
 ## Deployment
 
