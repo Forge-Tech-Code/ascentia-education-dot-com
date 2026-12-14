@@ -44,7 +44,7 @@ src/
   i18n/hr.js  en.js     every user-visible string
   i18n/index.jsx        <LangProvider>, useLang(), the same-shape assertion
   images.js             asset() / responsivePhoto() — use the bound copies off useLang()
-  components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo, BulletList
+  components/           Navbar, Footer, LangSwitch, Wordmark, PuzzlePiece, Photo, Reveal, Seo, BulletList, SocialLinks
   sections/             Hero, About, Centre, Programmes, Adults, Development, Learning, Method, Contact
 public/                 fonts, images, icons, og.jpg, robots, sitemap, 404
 ```
@@ -220,6 +220,8 @@ sitemap.
   posters group the phone digits differently; the digits are the same.
 - "Enrolling now!" is time-sensitive — ask whether it still holds.
 
+**From the user, 2026-12-14:** the Instagram, Facebook and Google Maps links in `siteInfo.js`.
+
 **Drafted here, not hers — she must review all of it:**
 
 - **Every Croatian string except `learning.items`, `about`, `centre`, `development` and `method`**: the slogan (`I mali koraci vode do velikih ciljeva`),
@@ -229,7 +231,7 @@ sitemap.
   button text, alt text, the meta descriptions.
 
 **Not on the site because nobody has supplied it:** schedules, opening hours, staff names, other staff bios,
-testimonials, social links, a contact form, a map, the founder's name.
+testimonials, a contact form, a map, the founder's name.
 
 
 ### Don't invent

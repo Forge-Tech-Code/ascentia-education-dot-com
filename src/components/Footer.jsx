@@ -2,6 +2,7 @@ import { site } from '../siteInfo'
 import { useLang } from '../i18n'
 import Wordmark from './Wordmark'
 import LangSwitch from './LangSwitch'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
   const { t, asset } = useLang()
@@ -12,6 +13,7 @@ export default function Footer() {
         <div className="flex flex-col items-center sm:items-start gap-4">
           <Wordmark lockup className="h-10" />
           <p className="font-sans text-[14px] text-ink-soft">{t.site.location}</p>
+          <SocialLinks />
         </div>
 
         <div className="flex flex-col items-center sm:items-end gap-4">

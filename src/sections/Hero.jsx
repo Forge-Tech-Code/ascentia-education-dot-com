@@ -2,6 +2,7 @@ import { site } from '../siteInfo'
 import { useLang } from '../i18n'
 import Photo from '../components/Photo'
 import PuzzlePiece from '../components/PuzzlePiece'
+import SocialLinks from '../components/SocialLinks'
 
 // The poster sets each word of the slogan in a different brand colour. These
 // are the `-deep` tones: the poster's own sage and yellow are close to
@@ -34,9 +35,10 @@ export default function Hero() {
             {t.adults.course.title} · {t.adults.course.badge}{"\u00a0"}→
           </a>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#contact" className="btn-primary">{t.hero.cta}</a>
             <a href="#programmes" className="btn-ghost">{t.hero.secondary}</a>
+            <SocialLinks className="lg:hidden" />
           </div>
         </div>
 

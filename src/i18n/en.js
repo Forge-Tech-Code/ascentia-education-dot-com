@@ -189,6 +189,8 @@ export default {
     phone: 'Phone',
     email: 'Email',
     address: 'Address',
+    follow: 'Follow us',
+    find: 'Find us',
   },
   footer: {
     priceList: 'Price list (XML, in Croatian)',

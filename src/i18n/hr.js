@@ -194,6 +194,8 @@ export default {
     phone: 'Telefon',
     email: 'E-pošta',
     address: 'Adresa',
+    follow: 'Pratite nas',
+    find: 'Pronađite nas',
   },
   footer: {
     priceList: 'Cjenik usluga (XML)',

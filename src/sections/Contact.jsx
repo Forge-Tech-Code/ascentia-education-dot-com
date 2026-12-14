@@ -1,9 +1,10 @@
 import { site } from '../siteInfo'
 import { useLang } from '../i18n'
 import Reveal from '../components/Reveal'
+import { SocialIcon, socials } from '../components/SocialLinks'
 
 /**
- * Phone, email and address — nothing else. No form (FormSubmit needs the
+ * Phone, email, address and her profiles — nothing else. No form (FormSubmit needs the
  * client to activate it), no map, no opening hours: none of that has been
  * supplied. A row whose value is empty in src/siteInfo.js is not rendered.
  */
@@ -39,6 +40,23 @@ export default function Contact() {
               </div>
             ))}
           </dl>
+          {socials.length > 0 && (
+            <ul className="mt-5 flex flex-col md:flex-row gap-5">
+              {socials.map(({ name, href }) => (
+                <li key={name} className="flex-1">
+                  <a href={href} className="flex items-center gap-4 rounded-soft bg-teal-deep px-7 py-5 text-cream shadow-soft transition-colors duration-300 hover:bg-ink">
+                    <span className="flex shrink-0 items-center justify-center w-12 h-12 rounded-full bg-sun text-ink">
+                      <SocialIcon name={name} className="w-6 h-6" />
+                    </span>
+                    <span>
+                      <span className="block font-sans text-sm">{name === 'Google' ? t.contact.find : t.contact.follow}</span>
+                      <span className="block font-display font-semibold text-[22px] leading-tight">{name}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </Reveal>
       </div>
     </section>

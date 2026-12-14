@@ -19,8 +19,11 @@ export const site = {
   // the download; the URL itself must never change. See CLAUDE.md → Price list.
   priceListName: '39724808627_CENTAR_MIRKA_KUSTICA_2_SUPETAR_01_USLUGE_1_20261214_1536.xml',
 
-  instagram: '',
-  facebook: '',
+  // Full URLs. Each one shows up in the navbar, hero, contact section, footer
+  // and JSON-LD as soon as it is filled in. `google` is the Maps share link.
+  instagram: 'https://www.instagram.com/ascentia_edu/',
+  facebook: 'https://www.facebook.com/profile.php?id=61591485794436',
+  google: 'https://maps.app.goo.gl/gtsR1iLiLp846XuV8',
 
   // The canonical origin. Seo.jsx derives the canonical, og:url, hreflang and
   // JSON-LD from this. public/sitemap.xml, robots.txt and 404.html are static

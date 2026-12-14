@@ -1,6 +1,7 @@
 import { Head } from 'vite-react-ssg'
 import { site } from '../siteInfo'
 import { useLang } from '../i18n'
+import { socials } from './SocialLinks'
 import { DEFAULT_LANG, LANGS, localePath, localeTag, localeOgTag } from '../i18n/locales'
 
 /** Absolute URL of a locale's page, e.g. https://ascentia-education.com/en/ */
@@ -15,8 +16,8 @@ export function localeUrl(lang) {
  *
  * The JSON-LD is a WebSite node (where Google takes the site name shown in
  * results from) plus the organisation. The organisation claims ONLY what the
- * client's posters state: the name, the phone, the email, the street address
- * and the two languages. No person, price, opening hours, rating or review —
+ * client's posters state: the name, the phone, the email, the street address,
+ * her profiles and the two languages. No person, price, opening hours, rating or review —
  * none of it is known. Add to it as real details arrive, never to pad it out.
  */
 export default function Seo() {
@@ -52,6 +53,7 @@ export default function Seo() {
           addressLocality: site.town,
           addressCountry: site.country,
         },
+        ...(socials.length && { sameAs: socials.map((s) => s.href) }),
         knowsLanguage: LANGS.map((l) => localeTag[l]),
       },
     ],
