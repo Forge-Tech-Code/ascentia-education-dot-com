@@ -1,6 +1,7 @@
 import { useLang } from '../i18n'
 import Wordmark from './Wordmark'
 import LangSwitch from './LangSwitch'
+import SocialLinks from './SocialLinks'
 
 const linkClasses = 'font-sans text-[15px] text-ink-soft hover:text-teal-deep transition-colors duration-300'
 
@@ -30,6 +31,8 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Below lg there is no room here; the hero shows them instead. */}
+            <SocialLinks className="hidden lg:flex" size="w-9 h-9" />
             <LangSwitch />
             <a
               href="#contact"
