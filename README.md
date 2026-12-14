@@ -7,7 +7,7 @@ A static one-page site in Croatian (`/`) and English (`/en/`), built with React,
 
 ## How to run this
 
-You need Node 20 or newer (the deploy uses 26) and npm.
+You need Node 22.12 or newer (the deploy uses 26) and npm.
 
 ```bash
 git clone git@github.com:Forge-Tech-Code/ascentia-education-dot-com.git
@@ -25,11 +25,12 @@ The dev server does not prerender. Before pushing, build the site the way GitHub
 
 ```bash
 npm run build      # writes dist/index.html and dist/en/index.html
+npm test           # checks dist/: links, SEO, accessibility, the price list, and the pages in a real browser
 npm run preview    # serves dist/ at http://localhost:4173
 ```
 
-`npm run build` is the only check there is: it fails if a component throws or if `src/i18n/hr.js` and
-`src/i18n/en.js` do not have the same keys.
+The build fails if a component throws or if `src/i18n/hr.js` and `src/i18n/en.js` do not have the same keys.
+The tests need Chromium once: `npx playwright install chromium`. Every push runs both.
 
 ### Where to change things
 
@@ -40,6 +41,7 @@ npm run preview    # serves dist/ at http://localhost:4173
 | Colours and fonts | `tailwind.config.js` |
 | Section order | `src/App.jsx` |
 | Photos and the logo | `public/images/` |
+| Service prices | `public/cjenik/cjenik.xml`, following `CLAUDE.md` → Price list |
 
 ### Deploy
 
