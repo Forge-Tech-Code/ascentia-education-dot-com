@@ -143,7 +143,6 @@ is ours. Base prices (`bazna_cijena`) are the prices on 2026-09-10, confirmed by
   regulation prescribes no XML schema and has no field for the billing unit, so that is in the name.
 - **The URL never changes.** The prescribed file name (OIB/MB, sales place, address and designation, USLUGE,
   sequence number, `YYYYMMDD_HHMM`) is `site.priceListName` in `src/siteInfo.js`, set by the link's `download`.
-  **It still says `OIB`: do not publish until the client's number is in.**
 - **When a price changes** (live by 11:00 that day): copy the old file to
   `public/cjenik/arhiva/<its priceListName>` and link it in the footer for 15 days; edit `cjenik.xml`; raise the
   sequence number and timestamp in `priceListName`. Keep the base price. A new service's base price is its
