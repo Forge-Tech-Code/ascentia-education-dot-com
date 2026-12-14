@@ -132,6 +132,23 @@ it does not exist yet (client, 2026-12-06). **Its Croatian is our draft.**
 There are four designs (`courseDesigns`: cards, photo, sunny, words), each rendered for both courses and both
 channels into `marketing/a1-courses/<n-design>/`.
 
+## Price list (`public/cjenik/cjenik.xml`)
+
+Required of service providers with a website by the *Pravilnik o načinu objave cjenika proizvoda*
+(NN 132/2026, 1584), in force since 2026-11-17. Linked from the footer. The 11 services, names and prices are
+the client's (document received 2026-12-14). The €50 registration-fee row was added by the user and its wording
+is ours. Base prices (`bazna_cijena`) are the prices on 2026-09-10, confirmed by the user.
+
+- **Fields, in this order:** name, retail price, whether it is a special-offer price, base price. The
+  regulation prescribes no XML schema and has no field for the billing unit, so that is in the name.
+- **The URL never changes.** The prescribed file name (OIB/MB, sales place, address and designation, USLUGE,
+  sequence number, `YYYYMMDD_HHMM`) is `site.priceListName` in `src/siteInfo.js`, set by the link's `download`.
+  **It still says `OIB`: do not publish until the client's number is in.**
+- **When a price changes** (live by 11:00 that day): copy the old file to
+  `public/cjenik/arhiva/<its priceListName>` and link it in the footer for 15 days; edit `cjenik.xml`; raise the
+  sequence number and timestamp in `priceListName`. Keep the base price. A new service's base price is its
+  launch price. The A1 price and registration fee are also in `adults.course` in both dictionaries.
+
 ## Deployment
 
 Push to `main` → `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages. The repo lives
@@ -212,7 +229,7 @@ sitemap.
 - UI chrome in both languages: nav labels, the section headings "Programmes" and "What children learn",
   button text, alt text, the meta descriptions.
 
-**Not on the site because nobody has supplied it:** prices, schedules, opening hours, staff names, other staff bios,
+**Not on the site because nobody has supplied it:** schedules, opening hours, staff names, other staff bios,
 testimonials, social links, a contact form, a map, the founder's name.
 
 
