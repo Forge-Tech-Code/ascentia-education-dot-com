@@ -22,11 +22,18 @@ source ~/.nvm/nvm.sh   # a non-interactive shell otherwise finds apt's Node 18
 npm install
 npm run dev      # Vite dev server, http://localhost:5173
 npm run build    # prerender both pages to dist/ via vite-react-ssg
+npm test         # checks dist/, so build first
 npm run preview  # serve the built dist/
 ```
 
-No tests, linter or typechecker. `npm run build` is the only gate: it prerenders both pages, so a runtime
-error or a mismatch between the two dictionaries fails the build.
+`npm run build && npm test` is the gate, and `.github/workflows/ci.yml` runs it on every push. The tests
+read the **built** site, so build first. Locally, `CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the
+Playwright browser download. `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all
+ten sites; `tests/page.test.mjs` holds this site's own rules and `tests/site.config.mjs` its
+pages and domain. When a test fails, fix the page, not the test, unless the rule itself changed.
+
+No linter or typechecker. The build prerenders both pages, so a runtime error or a mismatch between the two
+dictionaries fails it.
 
 ## Stack and layout
 
@@ -146,7 +153,8 @@ is ours. Base prices (`bazna_cijena`) are the prices on 2026-09-10, confirmed by
 - **When a price changes** (live by 11:00 that day): copy the old file to
   `public/cjenik/arhiva/<its priceListName>` and link it in the footer for 15 days; edit `cjenik.xml`; raise the
   sequence number and timestamp in `priceListName`. Keep the base price. A new service's base price is its
-  launch price. The A1 price and registration fee are also in `adults.course` in both dictionaries.
+  launch price. The A1 price and registration fee are also in `adults.course` in both dictionaries; the A1 price
+  there is the monthly price times three. Tests P07–P09 check the fields, the file name and those two amounts.
 
 ## Deployment
 
@@ -157,8 +165,9 @@ at Namecheap). `https://forge-tech-code.github.io/ascentia-education-dot-com/` i
 The custom domain is attached in the repo's **Settings → Pages → Custom domain**. With an Actions workflow
 that setting is what counts; `public/CNAME` is kept to match the sibling sites and to record the domain.
 
-The origin is typed out in five places that have to change together: `src/siteInfo.js` (`site.url`),
-`public/sitemap.xml`, `public/robots.txt`, `public/404.html` and `public/CNAME` (bare domain only).
+The origin is typed out in six places that have to change together: `src/siteInfo.js` (`site.url`),
+`public/sitemap.xml`, `public/robots.txt`, `public/404.html`, `public/CNAME` (bare domain only) and
+`tests/site.config.mjs`.
 
 ### DNS (Namecheap → Advanced DNS)
 

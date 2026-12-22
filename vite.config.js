@@ -29,6 +29,10 @@ export default defineConfig({
      * public/ is assetPrefix() in src/i18n/locales.js.
      */
     onPageRendered(route, html) {
+      // The <Head> tags are injected at the top of <head>, pushing <meta charset>
+      // past the first 1024 bytes the HTML spec requires it in. Move it back up.
+      html = html.replace(/\s*<meta charset="UTF-8"\s*\/?>/i, '')
+        .replace(/<head>/i, '<head><meta charset="UTF-8">')
       const depth = route.split('/').filter(Boolean).length
       if (depth === 0) return html
       const prefix = '../'.repeat(depth)
