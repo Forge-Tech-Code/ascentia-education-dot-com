@@ -136,4 +136,22 @@ describe('page: Ascentia in the browser', () => {
       assert.deepEqual(h1, [textOf(loadPage(path).document.querySelector('h1'))], `${path} was replaced on hydration`)
     }
   })
+
+  test('P11 the switcher takes you to the other language and back, at phone width', async () => {
+    const { page, context } = await visit('/', { viewport: { width: 320, height: 800 } })
+    await Promise.all([page.waitForURL('**/en/'), page.locator('header a[hreflang="en"]').click()])
+    assert.equal(await page.getAttribute('html', 'lang'), 'en')
+    await Promise.all([page.waitForURL((u) => u.pathname === '/'), page.locator('header a[hreflang="hr"]').click()])
+    assert.equal(await page.getAttribute('html', 'lang'), 'hr')
+    await context.close()
+  })
+
+  test('P12 a development area opens to show its text', async () => {
+    const { page, context } = await visit('/')
+    const area = page.locator('details').first()
+    await area.locator('p').waitFor({ state: 'hidden' })
+    await area.locator('summary').click()
+    await area.locator('p').waitFor({ state: 'visible' })
+    await context.close()
+  })
 })

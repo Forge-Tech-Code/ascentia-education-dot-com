@@ -28,8 +28,8 @@ npm run preview  # serve the built dist/
 
 `npm run build && npm test` is the gate, and `.github/workflows/ci.yml` runs it on every push. The tests
 read the **built** site, so build first. Locally, `CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the
-Playwright browser download. `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are shared with
-`../word-and-rijec-dot-com`; `tests/page.test.mjs` holds this site's own rules and `tests/site.config.mjs` its
+Playwright browser download. `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all
+ten sites; `tests/page.test.mjs` holds this site's own rules and `tests/site.config.mjs` its
 pages and domain. When a test fails, fix the page, not the test, unless the rule itself changed.
 
 No linter or typechecker. The build prerenders both pages, so a runtime error or a mismatch between the two

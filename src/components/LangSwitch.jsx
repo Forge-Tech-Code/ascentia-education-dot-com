@@ -25,7 +25,7 @@ export default function LangSwitch({ className = '' }) {
             href={hrefTo(l)}
             lang={localeTag[l]}
             hrefLang={localeTag[l]}
-            aria-label={localeName[l]}
+            aria-label={`${localeLabel[l]}, ${localeName[l]}`}
             aria-current={current ? 'true' : undefined}
             className={`rounded-full px-3 py-1.5 font-sans text-[13px] font-semibold leading-none tracking-wide transition-colors duration-300 ${
               current ? 'bg-teal-deep text-cream' : 'text-ink-soft hover:text-teal-deep'
