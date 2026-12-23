@@ -156,8 +156,8 @@ prices on 2026-09-10, confirmed by the user.
 
 **The prescribed file name** is `site.priceListName` in `src/siteInfo.js`: OIB, sales place, address, its designation,
 USLUGE, sequence number, `YYYYMMDD_HHMM`. The download uses it, and an identical copy of the file is kept under it in
-`public/cjenik/arhiva/`. **Unconfirmed:** the OIB is right only if the client is a company. A sole trader (obrt) must use
-the matični broj obrta.
+`public/cjenik/arhiva/`. The client is a company
+(confirmed by the user, 2026-12-23), so the OIB is the right number.
 
 **To change a price** (live by 11:00 that day):
 1. Change `price` in `src/priceList.js`. Leave `base` alone. For adult Croatian or the A1 fee, also change
