@@ -28,7 +28,7 @@ export default function Adults() {
                   <dd className="text-right sm:text-center whitespace-nowrap font-display font-semibold text-2xl sm:text-3xl text-teal-deep">
                     {value}
                     {base && (
-                      <span className="block whitespace-normal font-sans font-normal text-[12px] leading-snug text-ink">
+                      <span className="block whitespace-normal font-sans font-normal text-[10px] leading-snug text-ink/75">
                         {t.priceList.baseOn} <span className="whitespace-nowrap">{base}</span>
                       </span>
                     )}
