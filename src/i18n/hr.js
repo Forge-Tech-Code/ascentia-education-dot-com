@@ -159,7 +159,8 @@ export default {
     course: {
       badge: 'Novi tečaj A1',
       title: 'Hrvatski jezik za odrasle',
-      facts: [['Trajanje', '3 mjeseca'], ['Cijena', '300 €'], ['Upisnina', '50 €']],
+      // Label, value and, for a price, its base price.
+      facts: [['Trajanje', '3 mjeseca'], ['Cijena', '300 €', '300 €'], ['Upisnina', '50 €', '50 €']],
       note: 'Mala grupa, ograničen broj mjesta!',
       enquire: 'Prijave i upiti',
     },
@@ -197,8 +198,37 @@ export default {
     follow: 'Pratite nas',
     find: 'Pronađite nas',
   },
+  // The client's service names, the same as in public/cjenik/cjenik.xml. The rest of the wording is ours.
+  priceList: {
+    heading: 'Cjenik',
+    service: 'Usluga',
+    base: 'Cijena na 10.\u00a09.\u00a02026.',
+    baseOn: 'Cijena na 10.\u00a09.\u00a02026.:',
+    now: 'Cijena danas',
+    groups: {
+      children: 'Za djecu',
+      adults: 'Za odrasle',
+      support: 'Repeticije i savjetovanje',
+    },
+    services: {
+      early: 'Odgojno-obrazovni program za djecu (3,5 – 6 god) (mjesečno)',
+      calmRoom: 'Igranje u "mirnoj sobi" (po satu)',
+      englishChildren: 'Engleski jezik za djecu (mjesečno)',
+      croatianChildren: 'Hrvatski jezik za stranu djecu (mjesečno)',
+      individual: 'Individualni rad s neurodivergentnom djecom (po satu)',
+      workshops: 'Radionice za djecu (po tjednu)',
+      englishAdults: 'Engleski jezik za odrasle (mjesečno)',
+      croatianAdults: 'Hrvatski jezik za odrasle (mjesečno)',
+      a1Fee: 'Upisnina – Hrvatski jezik za odrasle (A1) (jednokratno)',
+      tutoring: 'Satovi repeticije (razni predmeti) (po satu)',
+      adviceInPerson: 'Savjetovanje uživo (30 minuta) (po terminu)',
+      advicePhone: 'Savjetovanje preko telefona (30 minuta) (po terminu)',
+    },
+    note: 'Bazna cijena je cijena koja je vrijedila 10.\u00a09.\u00a02026. Ističe se i kad se cijena nije promijenila.',
+    download: 'Preuzmite cjenik (XML)',
+  },
   footer: {
-    priceList: 'Cjenik usluga (XML)',
+    priceList: 'Cjenik',
     backToTop: 'Natrag na vrh',
   },
 }

@@ -12,10 +12,11 @@ import Development from './sections/Development'
 import Method from './sections/Method'
 import Learning from './sections/Learning'
 import Contact from './sections/Contact'
+import PriceList from './sections/PriceList'
 
 /**
  * The whole page. Two grounds alternate, starting and ending on peach: hero,
- * about, centre, programmes, development, learning, method, contact, footer.
+ * about, centre, programmes, development, learning, method, contact, then the price list and footer, both on peach.
  * The adult courses sit between learning and method on sun, outside the
  * alternation, so they stand out.
  *
@@ -43,6 +44,7 @@ export default function App({ lang }) {
         <Adults />
         <Method />
         <Contact />
+        <PriceList />
       </main>
       <Footer />
     </LangProvider>
