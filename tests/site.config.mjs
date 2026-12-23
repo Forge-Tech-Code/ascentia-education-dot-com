@@ -9,4 +9,5 @@ export const site = {
   subPath: '/ascentia-education-dot-com/',
   pages: LANGS.map((lang) => ({ path: localePath[lang], lang: localeTag[lang], indexable: true })),
   notFoundPage: true,
+  axeOff: { 'color-contrast': 'the base price lines are about 3:1 on purpose (user, 2026-12-23)' },
 }
